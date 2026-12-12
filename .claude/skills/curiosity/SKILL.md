@@ -63,7 +63,10 @@ unknown rather than filling the gap with a guess.
 - `api.github.com` may be refused for repositories not attached to the
   session, but **public repositories still clone**: `git clone --depth 1
   https://github.com/OWNER/REPO` gives code, READMEs and commit dates;
-  `raw.githubusercontent.com` serves single files. Adoption numbers come from
-  skills.sh, claude.com/plugins, npm (`registry.npmjs.org/<pkg>`) or search.
+  `raw.githubusercontent.com` serves single files. Stars, last push and
+  license for any public repo come from the search endpoint, which is not
+  per-repo gated: `gh api search/repositories -X GET -f q="repo:A/B repo:C/D"
+  --jq '.items[]|[.full_name,.stargazers_count,.pushed_at]|@tsv'`. GraphQL
+  (and so `gh repo view`, `gh search`) is refused — use REST only.
 - `add_repo` attaches a repository the user's GitHub App can reach; private
   repositories need the Claude GitHub App installed on them.

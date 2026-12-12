@@ -78,10 +78,15 @@ console.log(
   `[apify] scraping ${CREATORS.length} creators × ${PER_CREATOR} posts…`
 );
 const runRes = await fetch(
-  `https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dataset-items?token=${APIFY}&timeout=300`,
+  `https://api.apify.com/v2/acts/${ACTOR}/run-sync-get-dataset-items?timeout=300`,
   {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    // Token in a header, not the query string — URLs end up in proxy and
+    // error logs.
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${APIFY}`,
+    },
     body: JSON.stringify(apifyInput),
   }
 );
